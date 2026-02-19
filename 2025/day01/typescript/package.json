@@ -1,0 +1,11 @@
+{
+  "name": "aoc-2025-day01",
+  "version": "0.1.0",
+  "module": "solution.ts",
+  "scripts": {
+    "start": "bun run solution.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

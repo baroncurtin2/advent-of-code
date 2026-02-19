@@ -1,0 +1,32 @@
+# Python (uv)
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.uv/
+uv.lock
+*.egg-info/
+
+# Go
+**/go/main
+**/go/*.exe
+
+# Rust
+**/rust/target/
+Cargo.lock
+
+# TypeScript / Bun
+node_modules/
+bun.lockb
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# AoC puzzle inputs (copyrighted - uncomment to exclude from git)
+# **/input.txt
