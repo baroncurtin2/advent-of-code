@@ -1,26 +1,60 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"log"
 	"os"
-	"strings"
 )
 
-func part1(data string) string {
-	return "not implemented"
+func part1(scanner *bufio.Scanner) int {
+	lock := NewLock(100)
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		if line == "" {
+			continue
+		}
+
+		rotation := NewRotationFromString(line)
+		lock.Rotate(rotation, CountingMethodLand)
+	}
+
+	return lock.zeroCount
 }
 
-func part2(data string) string {
-	return "not implemented"
+func part2(scanner *bufio.Scanner) int {
+	lock := NewLock(100)
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		if line == "" {
+			continue
+		}
+
+		rotation := NewRotationFromString(line)
+		lock.Rotate(rotation, CountingMethodCross)
+	}
+
+	return lock.zeroCount
 }
 
 func main() {
-	raw, err := os.ReadFile("../input.txt")
+	file1, err := os.Open("../input.txt")
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error reading input: %v\n", err)
-		os.Exit(1)
+		log.Fatal(err)
 	}
-	data := strings.TrimSpace(string(raw))
-	fmt.Printf("Part 1: %s\n", part1(data))
-	fmt.Printf("Part 2: %s\n", part2(data))
+	defer file1.Close()
+
+	scanner := bufio.NewScanner(file1)
+	fmt.Printf("Part 1: %d\n", part1(scanner))
+
+	file2, err := os.Open("../input.txt")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer file2.Close()
+
+	scanner = bufio.NewScanner(file2)
+	fmt.Printf("Part 2: %d\n", part2(scanner))
 }
