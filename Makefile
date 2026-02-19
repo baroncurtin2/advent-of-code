@@ -3,7 +3,7 @@ DAY  ?= 01
 
 PADDED_DAY := $(shell printf "%02d" $$((10\#$(DAY))))
 
-SCAFFOLD_SCRIPT := ./scaffold.sh
+SCAFFOLD_SCRIPT := ./scripts/scaffold.sh
 
 .PHONY: help scaffold scaffold-python scaffold-go scaffold-rust scaffold-typescript \
         run-python run-go run-rust run-typescript run-all
