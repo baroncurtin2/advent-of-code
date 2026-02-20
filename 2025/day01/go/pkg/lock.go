@@ -1,4 +1,4 @@
-package main
+package pkg
 
 import "math"
 
@@ -12,22 +12,22 @@ const (
 type Lock struct {
 	dialSize  int
 	position  int
-	zeroCount int
+	ZeroCount int
 }
 
 func NewLock(dialSize int) *Lock {
 	return &Lock{
 		dialSize:  dialSize,
 		position:  50,
-		zeroCount: 0,
+		ZeroCount: 0,
 	}
 }
 
 func (l *Lock) Rotate(rotation *Rotation, method CountingMethod) {
 	if method == CountingMethodCross {
-		l.zeroCount += l.zeroCrossings(rotation)
+		l.ZeroCount += l.zeroCrossings(rotation)
 	} else if method == CountingMethodLand && l.position == 0 {
-		l.zeroCount++
+		l.ZeroCount++
 	}
 
 	l.position = l.finalPosition(rotation)

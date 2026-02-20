@@ -1,6 +1,7 @@
 package main
 
 import (
+	"aoc/2025/day01/pkg"
 	"bufio"
 	"fmt"
 	"log"
@@ -8,7 +9,7 @@ import (
 )
 
 func part1(scanner *bufio.Scanner) int {
-	lock := NewLock(100)
+	lock := pkg.NewLock(100)
 
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -16,15 +17,15 @@ func part1(scanner *bufio.Scanner) int {
 			continue
 		}
 
-		rotation := NewRotationFromString(line)
-		lock.Rotate(rotation, CountingMethodLand)
+		rotation := pkg.NewRotationFromString(line)
+		lock.Rotate(rotation, pkg.CountingMethodLand)
 	}
 
-	return lock.zeroCount
+	return lock.ZeroCount
 }
 
 func part2(scanner *bufio.Scanner) int {
-	lock := NewLock(100)
+	lock := pkg.NewLock(100)
 
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -32,11 +33,11 @@ func part2(scanner *bufio.Scanner) int {
 			continue
 		}
 
-		rotation := NewRotationFromString(line)
-		lock.Rotate(rotation, CountingMethodCross)
+		rotation := pkg.NewRotationFromString(line)
+		lock.Rotate(rotation, pkg.CountingMethodCross)
 	}
 
-	return lock.zeroCount
+	return lock.ZeroCount
 }
 
 func main() {
